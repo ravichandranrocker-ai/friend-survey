@@ -1,0 +1,12 @@
+{
+  "name": "friend-request-space",
+  "version": "1.0.0",
+  "description": "A warm, honest questionnaire and personal connection space created by Ravichandran.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
