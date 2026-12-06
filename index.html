@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Honest Space — A Friend Request from Ravichandran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>A Quiet Space</span>
+      </div>
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <span class="progress-label" id="progressLabel">Question 1 of 10</span>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- Intro Screen -->
+      <section class="card intro-card is-active" id="introScreen" aria-labelledby="introTitle">
+        <p class="eyebrow">Welcome</p>
+        <h1 id="introTitle" class="serif-title">
+          Take a quiet minute.<br />
+          <em>Answer honestly.</em>
+        </h1>
+        <p class="lead-copy">
+          There are no right or wrong answers here. Just a few gentle questions about friendship, trust, and connection — followed by a personal note from me.
+        </p>
+        <div class="intro-meta">
+          <span>10 thoughtful questions</span>
+          <span aria-hidden="true">·</span>
+          <span>Takes ~2 minutes</span>
+          <span aria-hidden="true">·</span>
+          <span>No judgment</span>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary btn-lg" id="startBtn">
+            Begin honestly
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Questionnaire Screen -->
+      <section class="card question-card" id="questionScreen" hidden aria-live="polite">
+        <p class="honest-reminder">Answer honestly. There are no right or wrong answers.</p>
+        <div class="question-header">
+          <span class="question-number" id="questionNumber">01</span>
+          <h2 class="question-title" id="questionTitle"></h2>
+        </div>
+        <p class="question-subtitle" id="questionSubtitle" hidden></p>
+
+        <div class="question-body" id="questionBody"></div>
+
+        <p class="field-error" id="fieldError" role="alert" hidden></p>
+
+        <div class="actions-row question-actions">
+          <button type="button" class="btn btn-ghost" id="backBtn">
+            <span aria-hidden="true">←</span> Back
+          </button>
+          <div class="right-actions">
+            <span class="enter-hint" id="enterHint">Press <strong>Enter</strong> ↵</span>
+            <button type="button" class="btn btn-primary" id="nextBtn">
+              Continue <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completion Screen -->
+      <section class="card thankyou-card" id="thankyouScreen" hidden aria-labelledby="thankyouTitle">
+        <div class="heart-badge" aria-hidden="true">❤️</div>
+        <p class="eyebrow">Thank you for sharing</p>
+        <h2 id="thankyouTitle" class="serif-title"></h2>
+        <p class="lead-copy" id="thankyouMessage"></p>
+
+        <div class="summary-box" id="summaryBox">
+          <div class="summary-head">
+            <span>Your honest reflection</span>
+            <button type="button" class="btn-link" id="copySummaryBtn">Copy summary</button>
+          </div>
+          <dl class="summary-list" id="summaryList"></dl>
+        </div>
+
+        <p class="save-status" id="saveStatus"></p>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-ghost" id="startOverBtn">Start over</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Created with honesty by <strong>Ravichandran</strong></span>
+      <span>Your answers stay private with the creator</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
