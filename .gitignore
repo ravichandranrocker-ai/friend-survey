@@ -1,0 +1,7 @@
+# Never commit private responses, passcodes, or local settings
+data/
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
