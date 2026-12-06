@@ -330,19 +330,30 @@ function isAuthorized(req) {
   return crypto.timingSafeEqual(a, b);
 }
 
+const ROOT_STATIC_ALLOWLIST = new Set([
+  '/index.html',
+  '/styles.css',
+  '/app.js',
+  '/config.js',
+]);
+
 function serveStatic(res, reqPath) {
   let targetPath = reqPath === '/' ? '/index.html' : reqPath;
   if (targetPath === '/responses' || targetPath === '/inbox') {
     targetPath = '/responses.html';
   }
 
-  const safePath = path.normalize(targetPath).replace(/^(\.\.[/\\])+/, '');
-  const fullPath = path.join(PUBLIC_DIR, safePath);
-
-  if (!fullPath.startsWith(PUBLIC_DIR)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
+  let fullPath = '';
+  if (ROOT_STATIC_ALLOWLIST.has(targetPath)) {
+    fullPath = path.join(__dirname, targetPath.slice(1));
+  } else {
+    const safePath = path.normalize(targetPath).replace(/^(\.\.[/\\])+/, '');
+    fullPath = path.join(PUBLIC_DIR, safePath);
+    if (!fullPath.startsWith(PUBLIC_DIR)) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
   }
 
   fs.readFile(fullPath, (err, content) => {
